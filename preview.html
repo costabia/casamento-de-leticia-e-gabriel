@@ -13,6 +13,7 @@
     :root {
       --wine: #541216;
       --cream: #f4eddf;
+      color-scheme: light;
     }
 
     * {
@@ -33,7 +34,7 @@
     .topbar {
       height: 76px;
       padding: 0 22px;
-      background: white;
+      background: #fff !important;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -112,7 +113,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #fff;
+      background: #fff !important;
     }
 
     .photo-wrap {
@@ -148,16 +149,17 @@
       z-index: 1;
       left: 15px;
       bottom: 60px;
-      width: min(93%, 410px);
+      width: min(74.4%, 328px);
       height: auto;
+      transform: translateY(10%);
     }
 
     .envelope {
       z-index: 2;
       display: block;
-      width: min(52vw, 310px);
+      width: min(41.6vw, 248px);
       height: auto;
-      margin-top: calc(-1 * min(21.65vw, 93px));
+      margin-top: calc(-.5 * min(41.6vw, 248px) / 1.662);
       filter: drop-shadow(0 7px 10px #2f171422);
     }
 
@@ -193,12 +195,23 @@
 
     .photo-gallery { width: 100%; padding: 34px 12px 44px; background: var(--wine); }
     .seal-section {
-      height: 100svh;
-      min-height: 100svh;
+      height: 60%;
+      min-height: 60svh;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       padding: 54px 24px;
       display: grid;
       place-items: center;
       background: var(--wine);
+    }
+    .seal-section::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: url("assets/Capa%20-%20Frente.png") center / cover no-repeat;
+      opacity: .5;
     }
     .seal-section img { display: block; width: min(21vw, 90px); height: auto; }
     .photo-grid {
@@ -283,12 +296,7 @@
       background: var(--wine);
     }
     .gifts-section::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background: url("assets/Capa%20-%20Frente.png") center / cover no-repeat;
-      opacity: .5;
+      display: none;
     }
     .gifts-section h2 { margin: 0 0 20px; font-weight: 400; }
     .gifts-section p { max-width: 440px; margin: 0 0 28px; font-size: 12px; line-height: 1.8; }
@@ -360,7 +368,6 @@
       align-items: center;
       text-align: center;
       color: var(--cream);
-      background: var(--wine);
     }
     .rsvp-section::before {
       content: "";
@@ -368,7 +375,7 @@
       z-index: -1;
       inset: 0;
       background: url("assets/SVG/lace.svg") center / min(122vw, 520px) auto no-repeat;
-      opacity: 100%;
+      opacity: 70%;
     }
     .rsvp-section h2 { color: var(--wine); margin: 0 0 20px; font-size: clamp(24px, 4vw, 38px); font-weight: 400; }
     .rsvp-section p { color: var(--wine); max-width: 420px; margin: 0; font-size: 14px; line-height: 1.8; }
@@ -486,18 +493,20 @@
       }
 
       .wedding-mark {
-        width: min(54%, 270px);
-        left: auto;
-        right: -34px;
-        bottom: 9%;
-        display: none;
+          position: absolute;
+          z-index: 1;
+          left: 30px;
+          bottom: 0px;
+          width: min(74.4%, 328px);
+          height: auto;
+          transform: translateY(10%);
       }
 
       .envelope {
         position: absolute;
         left: 50%;
-        bottom: calc(-.5 * min(27vw, 360px) / 1.662);
-        width: min(27vw, 360px);
+        bottom: calc(-.5 * min(21.6vw, 288px) / 1.662);
+        width: min(21.6vw, 288px);
         margin-top: 0;
         transform: translateX(-50%);
       }
