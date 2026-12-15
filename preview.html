@@ -31,6 +31,32 @@
       font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
     }
 
+    .page-loader {
+      position: fixed;
+      z-index: 10000;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      opacity: 1;
+      transition: opacity .5s ease;
+    }
+    .page-loader.is-loaded { opacity: 0; pointer-events: none; }
+    .page-loader img {
+      display: block;
+      width: clamp(64px, 18vw, 108px);
+      height: auto;
+      animation: monogram-appear 1.35s ease-in-out infinite alternate;
+    }
+    @keyframes monogram-appear {
+      from { opacity: .18; transform: scale(.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-loader img { animation: none; opacity: .7; }
+      .page-loader { transition-duration: .01ms; }
+    }
+
     .topbar {
       height: 76px;
       padding: 0 22px;
@@ -376,7 +402,7 @@
       z-index: -1;
       inset: 0;
       background: url("assets/SVG/lace.svg") center / min(122vw, 520px) auto no-repeat;
-      opacity: 70%;
+      opacity: 50%;
     }
     .rsvp-section h2 { color: var(--wine); margin: 0 0 20px; font-size: clamp(24px, 4vw, 38px); font-weight: 400; }
     .rsvp-section p { color: var(--wine); max-width: 420px; margin: 0; font-size: 14px; line-height: 1.8; }
@@ -623,6 +649,9 @@
 </head>
 
 <body>
+  <div class="page-loader" role="status" aria-label="Carregando o site">
+    <img src="assets/SVG/monogram.svg" alt="">
+  </div>
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="Letícia e Gabriel, início"><img src="assets/SVG/monogram.svg"
         alt=""></a>
@@ -679,7 +708,7 @@
       </div>
     </section>
     <section class="details" id="programacao">
-      <h2>Our Day</h2>
+      <h2>OUR DAY</h2>
       <p style="text-align: center; font-size: 12px; margin: 10px 20px;">Estamos preparando o nosso casamento com muito carinho e sonhando com um dia inesquecível ao lado das pessoas que amamos.
       <br><br>
       Aqui vocês encontrarão informações importantes para celebrarmos juntos esse momento tão especial.
@@ -802,6 +831,22 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    const pageLoader = document.querySelector('.page-loader');
+    const loaderStartedAt = performance.now();
+    function finishLoading() {
+      const minimumTime = Math.max(0, 400 - (performance.now() - loaderStartedAt));
+      window.setTimeout(() => {
+        pageLoader.classList.add('is-loaded');
+        window.setTimeout(() => pageLoader.remove(), 500);
+      }, minimumTime);
+    }
+    function finishAfterFonts() {
+      if (document.fonts?.ready) document.fonts.ready.then(finishLoading, finishLoading);
+      else finishLoading();
+    }
+    if (document.readyState === 'complete') finishAfterFonts();
+    else window.addEventListener('load', finishAfterFonts, { once: true });
   </script>
 </body>
 
