@@ -109,7 +109,7 @@
 
     .hero {
       min-height: calc(100svh - 76px);
-      padding-top: 50px;
+      overflow-x: clip;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -122,6 +122,7 @@
       min-height: 490px;
       max-height: 760px;
       position: relative;
+      overflow: visible;
       background: #b9a69a;
     }
 
@@ -140,7 +141,7 @@
       width: min(70%, 430px);
       height: auto;
       left: 50%;
-      top: 10%;
+      top: 23%;
       transform: translate(-50%, -50%);
     }
 
@@ -261,7 +262,7 @@
 
     .countdown-value { display: block; font-size: clamp(24px, 7vw, 38px); line-height: 1.2; }
     .countdown-label { display: block; margin-top: 6px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-    .countdown-area { padding: 46px 22px 20px; background: #fff; text-align: center; }
+    .countdown-area { padding: 96px 22px 20px; background: #fff; text-align: center; }
 
     .details p {
       font-size: 12px;
@@ -635,7 +636,7 @@
   <main>
     <section class="hero" id="inicio" aria-label="Convite de casamento">
       <div class="photo-wrap">
-        <img class="photo" src="assets/image.png" alt="">
+        <img class="photo" src="assets/2x/image@2x.png" alt="">
         <picture>
           <source media="(min-width: 760px)" srcset="assets/SVG/desktop-titles.svg">
           <img class="titles" src="assets/SVG/TITULOS.svg" alt="Letícia e Gabriel">
