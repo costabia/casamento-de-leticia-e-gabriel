@@ -238,7 +238,7 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: url("assets/optimized/Capa%20-%20Frente.jpg") center / cover no-repeat;
+      background: url("assets/optimized/seal-pattern.jpg") center / cover no-repeat;
       opacity: .5;
     }
     .seal-section img { display: block; width: min(21vw, 90px); height: auto; }
@@ -253,7 +253,7 @@
     .photo-column:nth-child(1) { grid-template-rows: 1fr 1.2fr .8fr; }
     .photo-column:nth-child(2) { grid-template-rows: 1.4fr 1.6fr; }
     .photo-column:nth-child(3) { grid-template-rows: .8fr 1.3fr .9fr; }
-    .photo-card { min-height: 0; margin: 0; padding: 6px; background: var(--cream); line-height: 0; }
+    .photo-card { min-height: 0; margin: 0; padding: 4px; overflow: hidden; background: #fff; line-height: 0; }
     .photo-card img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); }
 
     @media (min-width: 760px) {
@@ -262,7 +262,7 @@
       .seal-section img { width: min(10vw, 110px); }
       .photo-grid { gap: 28px; }
       .photo-column { gap: 28px; }
-      .photo-card { padding: 10px; }
+      .photo-card { padding: 4px; }
     }
 
     .details {
@@ -308,6 +308,7 @@
     .dress-intro { max-width: 480px; margin: 0 auto 32px; }
     .dress-guidance { width: min(100%, 380px); }
     .dress-guidance p { margin: 8px 0 28px; }
+    .dress-guidance h3 { font-weight: 400 !important; margin: 0; }
 
     .gifts-section {
       min-height: 100svh;
@@ -426,7 +427,7 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      background: url("assets/optimized/image%20copy%208.jpg") center / cover no-repeat;
+      background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), url("assets/optimized/gallery/02.jpg") center / cover no-repeat;
     }
     .closing-image img { display: block; width: min(28vw, 130px); height: auto; filter: brightness(0) invert(1); }
     .site-footer {
@@ -559,7 +560,7 @@
         gap: 28px;
       }
       .photo-column { gap: 28px; }
-      .photo-card { padding: 10px; }
+      .photo-card { padding: 4px; }
       .photo-card img { object-fit: cover; }
 
       .details { padding: 96px 40px; }
@@ -666,7 +667,7 @@
   <main>
     <section class="hero" id="inicio" aria-label="Convite de casamento">
       <div class="photo-wrap">
-        <img class="photo" src="assets/optimized/image@2x.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="photo" src="assets/optimized/mobile-cover.jpg" alt="" fetchpriority="high" decoding="async">
         <picture>
           <source media="(min-width: 760px)" srcset="assets/SVG/desktop-titles.svg">
           <img class="titles" src="assets/SVG/TITULOS.svg" alt="Letícia e Gabriel">
@@ -693,18 +694,18 @@
     <section class="photo-gallery" aria-label="Fotos do casal">
       <div class="photo-grid">
         <div class="photo-column">
-          <figure class="photo-card"><img src="assets/optimized/image.jpg" alt="Letícia e Gabriel juntos" loading="lazy" decoding="async"></figure>
-          <figure class="photo-card"><img src="assets/optimized/image%20copy.jpg" alt="Letícia e Gabriel em um momento juntos" loading="lazy" decoding="async"></figure>
-          <figure class="photo-card"><img src="assets/optimized/image%20copy%202.jpg" alt="Retrato de Letícia e Gabriel" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/01.jpg" alt="Letícia e Gabriel juntos" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/02.jpg" alt="Letícia e Gabriel em um momento juntos" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/03.jpg" alt="Retrato de Letícia e Gabriel" loading="lazy" decoding="async"></figure>
         </div>
         <div class="photo-column">
-          <figure class="photo-card"><img src="assets/optimized/image%20copy%203.jpg" alt="Letícia e Gabriel em um ambiente aconchegante" loading="lazy" decoding="async"></figure>
-          <figure class="photo-card"><img src="assets/optimized/image%20copy%204.jpg" alt="Letícia e Gabriel juntos" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/04.jpg" alt="Letícia e Gabriel em um ambiente aconchegante" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/05.jpg" alt="Letícia e Gabriel juntos" loading="lazy" decoding="async"></figure>
         </div>
         <div class="photo-column">
-          <figure class="photo-card"><img src="assets/optimized/image%20copy%205.jpg" alt="Letícia e Gabriel em um momento especial" loading="lazy" decoding="async"></figure>
-          <figure class="photo-card"><img src="assets/optimized/image%20copy%206.jpg" alt="Retrato do casal" loading="lazy" decoding="async"></figure>
-          <figure class="photo-card"><img src="assets/optimized/image%20copy%207.jpg" alt="Letícia e Gabriel juntos" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/06.jpg" alt="Letícia e Gabriel em um momento especial" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/07.jpg" alt="Retrato do casal" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card"><img src="assets/optimized/gallery/08.jpg" alt="Letícia e Gabriel juntos" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
@@ -722,7 +723,7 @@
       <img src="assets/SVG/selo.svg" alt="Selo de Letícia e Gabriel">
     </section>
     <section class="details dress-code" id="dress-code">
-      <h2>Dress code</h2>
+      <h2>DRESS CODE</h2>
       <p class="dress-intro">Para esta ocasião, o traje escolhido é <strong>passeio completo</strong>, ideal para celebrar este momento com elegância e sofisticação.</p>
       <div class="dress-guidance">
         <h3>Para eles</h3>
