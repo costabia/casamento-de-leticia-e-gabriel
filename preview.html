@@ -115,6 +115,19 @@
       }
     }
 
+    @media (max-width: 759px) {
+      .mobile-reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity .65s ease, transform .65s ease;
+      }
+      .mobile-reveal.is-revealed { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
     .topbar {
       height: 76px;
       padding: 0 22px;
@@ -1390,6 +1403,34 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    const mobileTextQuery = window.matchMedia('(max-width: 759px) and (prefers-reduced-motion: no-preference)');
+    const mobileTextSelector = '.event-date, .event-place, .countdown-label, main > section h2, main > section p';
+    let revealObserver;
+    function setupMobileTextReveal() {
+      document.querySelectorAll(mobileTextSelector).forEach(element => {
+        if (mobileTextQuery.matches && !element.classList.contains('is-revealed')) {
+          element.classList.add('mobile-reveal');
+          if (revealObserver) revealObserver.observe(element);
+          else element.classList.add('is-revealed');
+        } else {
+          element.classList.remove('mobile-reveal');
+          element.classList.add('is-revealed');
+        }
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    }
+    setupMobileTextReveal();
+    mobileTextQuery.addEventListener?.('change', setupMobileTextReveal);
 
     const pageLoader = document.querySelector('.page-loader');
     const enterButton = document.querySelector('.enter-button');
