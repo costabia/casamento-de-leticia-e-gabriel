@@ -653,11 +653,11 @@
     .contact-actions { display: flex; flex-wrap: wrap; gap: 7px; }
     .contact-actions a {
       display: inline-block;
-      padding: 7px 10px;
+      padding: 5px 8px;
       border: 1px solid #54121640;
       color: var(--wine);
-      font-size: 10px;
-      letter-spacing: .08em;
+      font-size: 9px;
+      letter-spacing: .06em;
       text-decoration: none;
       text-transform: uppercase;
     }
@@ -1066,14 +1066,15 @@
       }
 
       .tips-buttons {
-        width: min(82vw, 980px);
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
+        width: min(90vw, 1080px);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
       }
 
       .tips-button {
-        padding: 16px 22px;
-        font-size: 12px;
+        padding: 14px 10px;
+        font-size: 11px;
+        letter-spacing: .1em;
       }
 
       .info-dialog {
@@ -1306,6 +1307,7 @@
         <button class="tips-button" type="button" data-modal="beauty-modal">Dicas de beleza</button>
         <button class="tips-button" type="button" data-modal="stay-modal">Hospedagem</button>
         <button class="tips-button" type="button" data-modal="transport-modal">Transporte</button>
+        <button class="tips-button" type="button" data-modal="comfort-modal">Conforto</button>
       </div>
     </section>
     <dialog class="info-dialog" id="beauty-modal" aria-labelledby="beauty-title">
@@ -1335,12 +1337,23 @@
     </dialog>
     <dialog class="info-dialog" id="transport-modal" aria-labelledby="transport-title">
       <h3 id="transport-title">Transporte</h3>
-      <p>Teremos recreação para as crianças e estacionamento no local, para os pais curtirem tranquilos e as crianças se divertirem com segurança.</p>
       <p>Contatos para fretamento de van:</p>
       <div class="modal-options">
         <div class="contact-card"><span class="contact-name">HBC Fretamento — Sorocaba/SP · (15) 98816-9914</span><div class="contact-actions"><a href="https://wa.me/5515988169914" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
         <div class="contact-card"><span class="contact-name">Claudinei Van RL — Tatuí/SP · (15) 99829-8413</span><div class="contact-actions"><a href="https://wa.me/5515998298413" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
         <div class="contact-card"><span class="contact-name">GM Kings (Gilmar), Concierge — Sorocaba/SP · (15) 99759-5856</span><div class="contact-actions"><a href="https://wa.me/5515997595856" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
+      </div>
+      <button class="modal-close" type="button">Fechar</button>
+    </dialog>
+    <dialog class="info-dialog" id="comfort-modal" aria-labelledby="comfort-title">
+      <h3 id="comfort-title">Conforto</h3>
+      <div class="comfort-items">
+        <p>- Teremos uma equipe de recreação infantil para proporcionar momentos de diversão e entretenimento durante a festa.</p>
+        <p>Como nosso casamento acontecerá em uma fazenda, com amplas áreas verdes, espaços abertos e piscina, pedimos atenção especial dos pais e responsáveis à circulação das crianças, principalmente das menores de 5 anos.</p>
+        <p>A recreação será um apoio às famílias, mas não substitui a supervisão dos responsáveis, especialmente fora do espaço destinado às atividades infantis.</p>
+        <p>Queremos que todos aproveitem esse dia tão especial com alegria, tranquilidade e segurança.</p>
+        <p>- Teremos estacionamento no local.</p>
+        <p>- Recomendamos usar salto grosso, pois há áreas de grama.</p>
       </div>
       <button class="modal-close" type="button">Fechar</button>
     </dialog>
