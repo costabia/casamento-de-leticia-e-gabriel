@@ -585,6 +585,29 @@
       gap: 12px;
     }
 
+    .tip-accordion {
+      width: 100%;
+      border: 1px solid #54121640;
+      color: var(--wine);
+      text-align: left;
+    }
+
+    .tip-accordion summary {
+      padding: 15px 18px;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      list-style: none;
+    }
+
+    .tip-accordion summary::-webkit-details-marker { display: none; }
+    .tip-accordion summary::after { content: '+'; float: right; font-size: 16px; line-height: 12px; }
+    .tip-accordion[open] summary::after { content: '−'; }
+    .tip-accordion-content { padding: 0 18px 18px; }
+    .tip-accordion-content h3 { display: none; }
+    .tip-accordion-content p { font-size: 14px; line-height: 1.7; }
+
     .tips-button,
     .modal-close {
       padding: 13px 20px;
@@ -636,8 +659,6 @@
       grid-template-columns: 1fr;
       gap: 8px;
       margin: 20px 0;
-      max-height: min(48svh, 430px);
-      overflow-y: auto;
       padding: 2px;
     }
 
@@ -1066,9 +1087,10 @@
       }
 
       .tips-buttons {
-        width: min(90vw, 1080px);
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: min(90vw, 560px);
+        grid-template-columns: 1fr;
         gap: 12px;
+        margin-inline: auto;
       }
 
       .tips-button {
@@ -1152,6 +1174,8 @@
       }
 
       .hero {
+        height: calc(100svh - 86px);
+        min-height: calc(100svh - 86px);
         padding: 0;
       }
 
@@ -1304,15 +1328,8 @@
       <p style="font-size: 14px;">Reunimos sugestões de hospedagem, beleza e transporte para que sua viagem seja tão tranquila quanto especial.</p>
       <img class="tips-illustration" src="assets/SVG/dicas.svg" alt="Ilustração de dicas para os convidados">
       <div class="tips-buttons">
-        <button class="tips-button" type="button" data-modal="beauty-modal">Dicas de beleza</button>
-        <button class="tips-button" type="button" data-modal="stay-modal">Hospedagem</button>
-        <button class="tips-button" type="button" data-modal="transport-modal">Transporte</button>
-        <button class="tips-button" type="button" data-modal="comfort-modal">Conforto</button>
-      </div>
-    </section>
-    <dialog class="info-dialog" id="beauty-modal" aria-labelledby="beauty-title">
-      <h3 id="beauty-title">Dicas de beleza</h3>
-      <p>Para aproveitar o dia com tranquilidade, agende cabelo e maquiagem com antecedência e confirme diretamente com
+        <details class="tip-accordion"><summary>Dicas de beleza</summary><div class="tip-accordion-content">
+<p>Para aproveitar o dia com tranquilidade, agende cabelo e maquiagem com antecedência e confirme diretamente com
         o profissional os horários e a possibilidade de atendimento no local da hospedagem.</p>
       <div class="modal-options">
         <div class="contact-card"><span class="contact-name">Thalitta Gaiotto — Sorocaba/SP</span><div class="contact-actions"><a href="https://www.instagram.com/talithagaiottobeauty/?hl=pt" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/5515996067077" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
@@ -1321,33 +1338,27 @@
         <div class="contact-card"><span class="contact-name">Dayane Zani — Tatuí/SP</span><div class="contact-actions"><a href="https://www.instagram.com/dayzani/?hl=pt" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/5515996187697" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
         <div class="contact-card"><span class="contact-name">Aline Barbosa — Tatuí/SP</span><div class="contact-actions"><a href="https://www.instagram.com/aline_beautyartist/?hl=pt" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/5515997666800" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
       </div>
-      <button class="modal-close" type="button">Fechar</button>
-    </dialog>
-    <dialog class="info-dialog" id="stay-modal" aria-labelledby="stay-title">
-      <h3 id="stay-title">Hospedagem</h3>
-      <p>Indicações em Sorocaba e Tatuí, cidades vizinhas. Distâncias aproximadas de carro até a Fazenda; confirme
+        </div></details>
+        <details class="tip-accordion"><summary>Hospedagem</summary><div class="tip-accordion-content">
+<p>Indicações em Sorocaba e Tatuí, cidades vizinhas. Distâncias aproximadas de carro até a Fazenda; confirme
         disponibilidade e valores diretamente com os hotéis.</p>
       <div class="modal-options">
-        <div class="contact-card"><span class="contact-name">ibis budget Sorocaba – Campolim · cerca de 32 min · (15) 3500-1950</span><div class="contact-actions"><a href="https://www.instagram.com/ibisbudgetsorocaba/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/551535001950" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=ibis+budget+Sorocaba" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
-        <div class="contact-card"><span class="contact-name">Novotel Sorocaba – Campolim · cerca de 31 min · (15) 3500-1850</span><div class="contact-actions"><a href="https://www.instagram.com/novotelsorocaba/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/551535001850" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=Novotel+Sorocaba" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
-        <div class="contact-card"><span class="contact-name">Hotel Del Fiol — Tatuí · cerca de 33 min · (15) 3251-3355</span><div class="contact-actions"><a href="https://wa.me/551532513355" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=Hotel+Del+Fiol+Tatui" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
-        <div class="contact-card"><span class="contact-name">Hotel Cittari — Tatuí · cerca de 33 min · (15) 3451-9831</span><div class="contact-actions"><a href="https://wa.me/551534519831" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=Hotel+Cittari+Tatui" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
+        <div class="contact-card"><span class="contact-name">ibis budget Sorocaba – Campolim · cerca de 32 min</span><div class="contact-actions"><a href="https://www.instagram.com/ibisbudgetsorocaba/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="tel:+551535001950">Ligar</a><a href="https://wa.me/551535001950" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=ibis+budget+Sorocaba" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
+        <div class="contact-card"><span class="contact-name">Novotel Sorocaba – Campolim · cerca de 31 min</span><div class="contact-actions"><a href="https://www.instagram.com/novotelsorocaba/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="tel:+551535001850">Ligar</a><a href="https://wa.me/551535001850" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=Novotel+Sorocaba" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
+        <div class="contact-card"><span class="contact-name">Hotel Del Fiol — Tatuí · cerca de 33 min</span><div class="contact-actions"><a href="tel:+551532513355">Ligar</a><a href="https://wa.me/551532513355" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=Hotel+Del+Fiol+Tatui" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
+        <div class="contact-card"><span class="contact-name">Hotel Cittari — Tatuí · cerca de 33 min</span><div class="contact-actions"><a href="tel:+551534519831">Ligar</a><a href="https://wa.me/551534519831" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.booking.com/searchresults.pt-br.html?ss=Hotel+Cittari+Tatui" target="_blank" rel="noopener noreferrer">Booking</a></div></div>
       </div>
-      <button class="modal-close" type="button">Fechar</button>
-    </dialog>
-    <dialog class="info-dialog" id="transport-modal" aria-labelledby="transport-title">
-      <h3 id="transport-title">Transporte</h3>
-      <p>Contatos para fretamento de van:</p>
+        </div></details>
+        <details class="tip-accordion"><summary>Transporte</summary><div class="tip-accordion-content">
+<p>Contatos para fretamento de van:</p>
       <div class="modal-options">
         <div class="contact-card"><span class="contact-name">HBC Fretamento — Sorocaba/SP · (15) 98816-9914</span><div class="contact-actions"><a href="https://wa.me/5515988169914" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
         <div class="contact-card"><span class="contact-name">Claudinei Van RL — Tatuí/SP · (15) 99829-8413</span><div class="contact-actions"><a href="https://wa.me/5515998298413" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
         <div class="contact-card"><span class="contact-name">GM Kings (Gilmar), Concierge — Sorocaba/SP · (15) 99759-5856</span><div class="contact-actions"><a href="https://wa.me/5515997595856" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
       </div>
-      <button class="modal-close" type="button">Fechar</button>
-    </dialog>
-    <dialog class="info-dialog" id="comfort-modal" aria-labelledby="comfort-title">
-      <h3 id="comfort-title">Conforto</h3>
-      <div class="comfort-items">
+        </div></details>
+        <details class="tip-accordion"><summary>Conforto</summary><div class="tip-accordion-content">
+<div class="comfort-items">
         <p>- Teremos uma equipe de recreação infantil para proporcionar momentos de diversão e entretenimento durante a festa.</p>
         <p>Como nosso casamento acontecerá em uma fazenda, com amplas áreas verdes, espaços abertos e piscina, pedimos atenção especial dos pais e responsáveis à circulação das crianças, principalmente das menores de 5 anos.</p>
         <p>A recreação será um apoio às famílias, mas não substitui a supervisão dos responsáveis, especialmente fora do espaço destinado às atividades infantis.</p>
@@ -1355,8 +1366,9 @@
         <p>- Teremos estacionamento no local.</p>
         <p>- Recomendamos usar salto grosso, pois há áreas de grama.</p>
       </div>
-      <button class="modal-close" type="button">Fechar</button>
-    </dialog>
+        </div></details>
+      </div>
+    </section>
     <section class="rsvp-section" id="rsvp">
       <h2>Confirme sua presença</h2>
       <p>Será uma alegria celebrar este momento com você.</p>
@@ -1386,16 +1398,6 @@
         button.setAttribute('aria-expanded', 'false');
         button.setAttribute('aria-label', 'Abrir menu');
       }
-    });
-
-    document.querySelectorAll('[data-modal]').forEach(trigger => {
-      trigger.addEventListener('click', () => document.getElementById(trigger.dataset.modal).showModal());
-    });
-    document.querySelectorAll('.info-dialog').forEach(dialog => {
-      dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', event => {
-        if (event.target === dialog) dialog.close();
-      });
     });
 
     const weddingDate = new Date('2027-04-24T16:30:00-03:00').getTime();
